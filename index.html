@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Практична робота №5 — SPA</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Основна навігація">
+      <a href="#catalog" class="nav__link is-active" data-section="catalog">Каталог / Огляд</a>
+      <a href="#details" class="nav__link" data-section="details">Специфікація</a>
+      <a href="#feedback" class="nav__link" data-section="feedback">Зворотний зв'язок</a>
+    </nav>
+
+    <div class="state-monitor" aria-live="polite">
+      <div class="timer-display">
+        <span class="status-dot is-running" id="timer-dot" aria-hidden="true"></span>
+        <span class="timer-label">Сесія</span>
+        <strong class="timer-value" id="session-timer">00:00</strong>
+      </div>
+      <button type="button" class="btn btn--secondary btn--sm" id="toggle-timer-btn">Пауза</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="catalog" class="section" data-section-panel="catalog">
+      <h1>Каталог / Огляд</h1>
+      <p>Перший активний розділ SPA. Перемикайте вкладки — стан таймера у шапці зберігається без перезавантаження сторінки.</p>
+
+      <div class="cards-grid">
+        <article class="info-card">
+          <span class="badge">Крок 1</span>
+          <h3>Семантична розмітка</h3>
+          <p>Три розділи оформлено через <code>&lt;section&gt;</code>, а неактивні сховані класом <code>.is-hidden</code>.</p>
+        </article>
+
+        <article class="info-card">
+          <span class="badge">Крок 2</span>
+          <h3>Глобальний стан</h3>
+          <p>Таймер сесії на <code>window.setInterval()</code> працює у статичному <code>&lt;header&gt;</code> та не скидається при навігації.</p>
+        </article>
+
+        <article class="info-card">
+          <span class="badge">Крок 3</span>
+          <h3>Маршрутизація</h3>
+          <p>Клієнтські переходи через Vanilla JS (ES6+) без сторонніх бібліотек і перезавантаження документа.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="details" class="section is-hidden" data-section-panel="details">
+      <h1>Специфікація / Про проєкт</h1>
+      <p>Порівняльний аналіз класичної моделі багатосторінкових (MPA) та односторінкових (SPA) веб-додатків:</p>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Критерій</th>
+              <th>MPA (Багатосторінковий)</th>
+              <th>SPA (Односторінковий)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Завантаження</strong></td>
+              <td>Повний HTTP-запит за новим HTML на кожен клік</td>
+              <td>Одноразове завантаження базового HTML</td>
+            </tr>
+            <tr>
+              <td><strong>Стан (State)</strong></td>
+              <td>Скидається (таймер/аудіо перериваються)</td>
+              <td>Зберігається між переходами</td>
+            </tr>
+            <tr>
+              <td><strong>DevTools Network</strong></td>
+              <td>Новий запит <code>Doc</code> при кожній навігації</td>
+              <td>0 нових запитів за HTML-документами</td>
+            </tr>
+            <tr>
+              <td><strong>SEO</strong></td>
+              <td>Зручна базова індексація</td>
+              <td>Потребує SSR/SSG для кращого SEO</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="feedback" class="section is-hidden" data-section-panel="feedback">
+      <h1>Форма зворотного зв'язку</h1>
+      <form id="feedback-form" class="card-form">
+        <div class="field">
+          <label for="fb-name">Ім'я</label>
+          <input id="fb-name" type="text" name="name" placeholder="Введіть ваше ім'я" required />
+        </div>
+        <div class="field">
+          <label for="fb-message">Повідомлення</label>
+          <textarea id="fb-message" name="message" rows="4" placeholder="Напишіть відгук або запитання..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary">Надіслати</button>
+      </form>
+      <p id="form-status" class="form-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>SPA Demo • Vanilla JS (ES6+)</small>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
